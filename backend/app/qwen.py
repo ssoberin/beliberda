@@ -181,11 +181,11 @@ class QwenClient:
                 chat = messages(request.model_copy(update={'description':source}))
                 chat[0]['content'] += '\nОписание содержит дословные фрагменты полного исходника. Сохраняй подтверждённые ограничения и условия заказа.'
 
-    async def generate(self, request: GenerateRequest, *, request_id: str = '-'):
+    async def generate(self, request: GenerateRequest, *, request_id: str = '-', allow_retry: bool = True):
         started = time.monotonic()
         category_ids = [c.id for c in request.categories]
-        logger.info('qwen_start request_id=%s categories=%s description_chars=%d',
-                    request_id, category_ids, len(request.description))
+        logger.info('qwen_start request_id=%s attempt=%s categories=%s description_chars=%d',
+                    request_id, 'initial' if allow_retry else 'focused', category_ids, len(request.description))
         payload = {
             'model': self.settings.qwen_model, 'messages': messages(request),
             'temperature': 0, 'max_tokens': self.settings.max_tokens,
