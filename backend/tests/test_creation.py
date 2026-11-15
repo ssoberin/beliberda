@@ -3,7 +3,7 @@ from contextlib import contextmanager
 import json
 import threading
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 from fastapi.testclient import TestClient
 import httpx
@@ -39,6 +39,7 @@ async def generate(payload, **_):
 def test_single_and_batch_json_contract_and_no_generation():
     with api(generate=generate) as client:
         assert client.post('/api/create', json={'description': SOURCE, 'mcId': 101}).json() == {
+            'microcats':[104],
             'drafts': [{'mcId': 104, 'title': 'Услуги', 'text': SOURCE}],
         }
         result = client.post('/api/create', json={'items': [
@@ -51,8 +52,10 @@ def test_single_and_batch_json_contract_and_no_generation():
 
 
 def test_no_supported_categories_means_empty_drafts_without_qwen():
-    with api(categories=[]) as client:
-        assert client.post('/api/create', json={'description': 'Собираю шкафы.'}).json() == {'drafts': []}
+    qwen = AsyncMock(side_effect=AssertionError('No categories must never call Qwen'))
+    with api(categories=[], generate=qwen) as client:
+        assert client.post('/api/create', json={'description': 'Собираю шкафы.'}).json() == {'microcats':[], 'drafts': []}
+    qwen.assert_not_awaited()
 
 
 def test_csv_bom_quotes_newlines_and_testcase_roundtrip():
@@ -74,8 +77,8 @@ def test_csv_bom_quotes_newlines_and_testcase_roundtrip():
     ('testcase,description\ncase-001,"незакрыто', 'text/csv', 422),
     ('testcase,description\ncase-001,текст,лишнее', 'text/csv', 422),
     ('testcase,description\ncase-001', 'text/csv', 422),
-    ('text', 'text/plain', 415),
-    (json.dumps([{'description': 'x'}] * 101), 'application/json', 422),
+    ('text', 'text/html', 415),
+    (json.dumps([{'description': 'x'}] * 301), 'application/json', 422),
     ('x' * (5 * 1024 * 1024 + 1), 'text/csv', 413),
 ])
 def test_validation_finishes_before_stream_headers(body, kind, status):
@@ -141,7 +144,7 @@ def test_classification_runs_in_backend_thread_and_batch_continues_after_failure
         assert result[0]['error']['message'] == 'Не удалось обработать объявление.'
         assert len(result[1]['drafts']) == 1
         assert threads and all(t != main_thread for t in threads)
-        assert all(t.name.startswith('creation') for t in threading.enumerate() if t.ident in threads)
+        assert all(t.name.startswith('classifier') for t in threading.enumerate() if t.ident in threads)
 
 
 def test_generation_concurrency_is_bounded_across_batch():
@@ -194,5 +197,21 @@ def test_one_category_failure_preserves_sibling_draft_and_other_items():
             {'description': SOURCE, 'categories': [{'id': 104}]},
         ]).json()['results']
         assert [d['mcId'] for d in result[0]['drafts']] == [104]
+        assert result[0]['microcats'] == [103,104]
         assert result[0]['errors'][0]['mcId'] == 103
         assert [d['mcId'] for d in result[1]['drafts']] == [104]
+
+
+def test_all_generation_failures_keep_classification_and_unknown_is_null():
+    from backend.app.errors import BackendError
+    async def fail(*_, **__):
+        raise BackendError(504, 'Qwen timeout')
+    with api(generate=fail) as client:
+        result = client.post('/api/create', json={'description':SOURCE}).json()
+        assert result['microcats'] == [104]
+        assert result['drafts'] == []
+        assert result['errors'][0]['mcId'] == 104
+    with api() as client, patch('backend.app.creation.classify', side_effect=RuntimeError('unavailable')):
+        result = client.post('/api/create', json={'description':SOURCE}).json()
+        assert result['microcats'] is None
+        assert result['error']['code'] == 'internal_error'

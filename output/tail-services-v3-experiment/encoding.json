@@ -1,0 +1,13 @@
+{
+  "device": "cpu",
+  "execution_reason": "Colab CLI cannot open its read-only default log even after escalation; no Colab VM created",
+  "model_snapshot": "/home/user/.cache/huggingface/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "weights_dtype": "float32",
+  "stored_embedding_dtype": "float16",
+  "max_seq_length": 1024,
+  "batch_size": 4,
+  "chunk_count": 1,
+  "seconds": 4.390229298005579,
+  "chunk_texts_sha256": "f648f35fd6aec7c820b4c4837cddacf66c3f5c2cb4162c153f905a2266ba264a",
+  "embedding_sha256": "4b4de548411ddd8a855f5b25c615b5ad228ece42d4e70de236c784f5f031ba00"
+}

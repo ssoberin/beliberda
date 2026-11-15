@@ -1,3 +1,14 @@
+# Текущий запуск test-branch
+
+Основной путь: **C_syntax → Qwen → черновики**. Запуск из корня:
+`python -m uvicorn backend.app.main:app --port 18001` после установки backend/requirements.txt.
+Классификатор включён по умолчанию, без флагов; интерфейс http://127.0.0.1:5173.
+[Установка и проверки](PIPELINE_RUN.md), [интеграция](INTEGRATION.md).
+Ниже сохранена история прежнего TF-IDF сервиса и экспериментов; она не описывает
+выбор классификатора текущей test-branch.
+
+---
+
 
 я крутой чувак
 
@@ -45,6 +56,16 @@ Unit запускается в пользовательской сессии; е
 Qwen ожидается по адресу `http://127.0.0.1:8000`; подробности и ограничения API
 описаны в [ml-service/app/README.md](ml-service/app/README.md). Не открывайте
 эти порты в публичную сеть без авторизации.
+
+## Эксперименты в test-branch
+
+Код, измерения, выводы и команды воспроизведения: [avito_compare/EXPERIMENTS.md](avito_compare/EXPERIMENTS.md).
+
+- [Выполненный notebook всех экспериментов](output/experiment-review/experiments.ipynb)
+- [Длины реальных и синтетических текстов](output/dataset-length-comparison/lengths.ipynb)
+- [Парное сравнение до/после добавления синтетики](output/paired-data-evaluation/report.md)
+
+Веса, кэши и подготовленные выборки локальные; production-модель не заменялась.
 
 ### Контрольная точка: запуск и сквозной запрос (14 ноября 2026)
 
