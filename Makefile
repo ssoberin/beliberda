@@ -39,7 +39,7 @@ help:
 install:
 	python3.12 -m venv "$(VENV_DIR)"
 	"$(VENV_DIR)/bin/python" -m pip install -r "$(PROJECT_DIR)/backend/requirements-lock.txt"
-	@echo 'Для GPU проверьте CUDA-сборку torch; версии рабочего хоста — installed-packages.txt в архиве.'
+	@echo 'Установлено зафиксированное окружение. Для CUDA 13.2 нужен совместимый NVIDIA-драйвер; подробности в README.md.'
 
 test:
 	cd "$(PROJECT_DIR)" && "$(PYTHON)" -B -m pytest -q backend/tests scripts/test_download_models.py
