@@ -12,10 +12,10 @@ import numpy as np
 LOG = logging.getLogger('backend.model')
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODEL_DIR = ROOT / 'models/c_syntax'
+DEFAULT_MODEL_DIR = ROOT / 'models/h123'
 IDS = (102, 103, 104, 105, 106)
 EXPECTED_FILES = {
-    'catboost.cbm': '3b7dbea4b3fe6ba6c61b2499dd82911e904282217a7281d8cc1c22b19b399ca9',
+    'catboost.cbm': '30ca7413d79ff3cce258210c75cfddb031dc3f08077811e3ac99aebde7b75c90',
     'sgd_heads.joblib': '49d95c79e2633d4ba2fc95593e04e8acc4ce0845549a7dcf7348f73af007c45f',
     'queries.npz': '988e0d8fe92a3d10299cadb4c0bd58cf1946f1fb10e597c02c6babc1587482b7',
 }
@@ -28,6 +28,10 @@ def _sha(path):
         return hashlib.file_digest(source, 'sha256').hexdigest()
 
 def encoder_snapshot(directory, model_id, revision):
+    local = Path(directory) / 'encoder'
+    if (local / 'config.json').is_file() and (local / 'model.safetensors').is_file():
+        LOG.info('encoder_cache_hit model=%s revision=%s cache=github-release', model_id, revision)
+        return str(local)
     from huggingface_hub import snapshot_download
     from huggingface_hub.errors import LocalEntryNotFoundError
     local_cache = str(Path(directory) / 'encoder_cache')

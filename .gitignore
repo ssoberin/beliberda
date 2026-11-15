@@ -27,3 +27,16 @@ venv/
 
 # Local backend diagnostics
 backend/logs/
+
+# Downloaded runtime assets and local delivery bundles
+.downloads/
+*.gguf
+*.tar.zst
+!models/
+models/*
+!models/h123/
+models/h123/*
+!models/h123/manifest.json
+!models/h123/catboost.cbm
+!models/h123/queries.npz
+!models/h123/sgd_heads.joblib

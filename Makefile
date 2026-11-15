@@ -10,8 +10,8 @@ SITE_HOST ?= 127.0.0.1
 SITE_PORT ?= 15181
 BACKEND_PORT ?= 18009
 QWEN_MODE ?= managed
-GGUF_DIR ?= $(BUNDLE_DIR)/models
-PROXY_FILE ?= $(BUNDLE_DIR)/proxy.py
+GGUF_DIR ?= $(PROJECT_DIR)/models
+PROXY_FILE ?= $(PROJECT_DIR)/deploy/qwen_proxy.py
 INPUT ?=
 OUTPUT ?=
 
@@ -21,13 +21,13 @@ SITE_UNIT ?= robast-site
 LLAMA_CONTAINER ?= robast-llama
 PROXY_CONTAINER ?= robast-proxy
 
-.PHONY: help install test verify up qwen backend site check status smoke csv logs down
+.PHONY: help install models test verify up qwen backend site check status smoke csv logs down
 
 help:
 	@printf '%s\n' \
 	  'Robast (H123_robust) — команды:' \
 	  '  make install                  Python-окружение (нужен интернет или wheelhouse)' \
-	  '  make verify                  Проверка SHA-256 архива (только внутри bundle)' \
+	  '  make models / verify         Загрузка весов из GitHub Releases / проверка SHA-256' \
 	  '  make up                      Контейнеры Qwen + backend + сайт' \
 	  '  make up QWEN_MODE=existing   Использовать уже работающий Qwen; его не останавливаем' \
 	  '  make status / check / smoke  Состояние / HTTP-проверка / тестовый CSV' \
@@ -38,16 +38,20 @@ help:
 
 install:
 	python3.12 -m venv "$(VENV_DIR)"
-	"$(VENV_DIR)/bin/python" -m pip install -r "$(PROJECT_DIR)/backend/requirements.txt"
+	"$(VENV_DIR)/bin/python" -m pip install -r "$(PROJECT_DIR)/backend/requirements-lock.txt"
 	@echo 'Для GPU проверьте CUDA-сборку torch; версии рабочего хоста — installed-packages.txt в архиве.'
 
 test:
+	cd "$(PROJECT_DIR)" && "$(PYTHON)" -B -m pytest -q backend/tests scripts/test_download_models.py
+	cd "$(PROJECT_DIR)/frontend" && "$(NODE)" --test
 	PYTHONPATH="$(PROJECT_DIR)/scripts" PYTHONDONTWRITEBYTECODE=1 "$(PYTHON)" -m unittest -v test_run_submission
 
 verify:
-	@test -f "$(BUNDLE_DIR)/SHA256SUMS" || { echo 'SHA256SUMS не найден: команда для распакованного bundle.' >&2; exit 1; }
-	cd "$(BUNDLE_DIR)" && sha256sum -c SHA256SUMS
-	@test "$$(find "$(BUNDLE_DIR)" -xtype l | wc -l)" -eq 0
+	python3 "$(PROJECT_DIR)/scripts/download_models.py" --verify-only
+	cd "$(PROJECT_DIR)" && "$(PYTHON)" -c 'from avito_compare.c_syntax import load_bundle; load_bundle("models/h123"); print("H123 hashes OK")'
+
+models:
+	python3 "$(PROJECT_DIR)/scripts/download_models.py"
 
 up: qwen backend site check
 	@echo "Сайт: http://$(SITE_HOST):$(SITE_PORT) (robast/H123_robust)"

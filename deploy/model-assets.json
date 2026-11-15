@@ -1,0 +1,180 @@
+{
+  "repository": "ssoberin/beliberda",
+  "release": "model-assets-v1",
+  "files": [
+    {
+      "path": "models/Qwen3.5-9B-Q8_0.gguf",
+      "sha256": "809626574d0cb43d4becfa56169980da2bb448f2299270f7be443cb89d0a6ae4",
+      "size": 9527502048,
+      "assets": [
+        {
+          "name": "Qwen3.5-9B-Q8_0.gguf.part00",
+          "size": 1500000000,
+          "sha256": "a70b1374fe711d53b98b01af246653c9efe1f0a8d471b447d70ced3880c7f5d9"
+        },
+        {
+          "name": "Qwen3.5-9B-Q8_0.gguf.part01",
+          "size": 1500000000,
+          "sha256": "507311a9c08a356959b86a252ece06845e954c4925177dc3ac68076f5fdc6655"
+        },
+        {
+          "name": "Qwen3.5-9B-Q8_0.gguf.part02",
+          "size": 1500000000,
+          "sha256": "5d3ac31d0ed6ce9cd7a179b7d21d3461aa65c52031023064eb34b3699606e7e2"
+        },
+        {
+          "name": "Qwen3.5-9B-Q8_0.gguf.part03",
+          "size": 1500000000,
+          "sha256": "a59de5ff6c20b70c45ee6b3da7d1b930c2cd71ac49659e655b222ffcd79bf16d"
+        },
+        {
+          "name": "Qwen3.5-9B-Q8_0.gguf.part04",
+          "size": 1500000000,
+          "sha256": "dd553537d734e640bd627593efca2e77ab06e050d720d3d4b40df25b65ce248f"
+        },
+        {
+          "name": "Qwen3.5-9B-Q8_0.gguf.part05",
+          "size": 1500000000,
+          "sha256": "ac99e61d3070ac2d9b4db86bc21e5b626d5707ec18d304af3d21411642a10ad7"
+        },
+        {
+          "name": "Qwen3.5-9B-Q8_0.gguf.part06",
+          "size": 527502048,
+          "sha256": "65b3840686204c368721aede435fff19882a52a5b651c6b70b63d97aae6a817e"
+        }
+      ]
+    },
+    {
+      "path": "models/h123/encoder/1_Pooling/config.json",
+      "sha256": "37bf193fa101f19101bfad9c31d3eb0f786e247b7b1e5cb7f007d730eed1ddbd",
+      "size": 313,
+      "assets": [
+        {
+          "name": "encoder__1_Pooling__config.json",
+          "sha256": "37bf193fa101f19101bfad9c31d3eb0f786e247b7b1e5cb7f007d730eed1ddbd",
+          "size": 313
+        }
+      ]
+    },
+    {
+      "path": "models/h123/encoder/README.md",
+      "sha256": "c34d9b7e5a267ad3fdd13227a253686bc90844ff4744a2a6a86c7c905e3d06f3",
+      "size": 17237,
+      "assets": [
+        {
+          "name": "encoder__README.md",
+          "sha256": "c34d9b7e5a267ad3fdd13227a253686bc90844ff4744a2a6a86c7c905e3d06f3",
+          "size": 17237
+        }
+      ]
+    },
+    {
+      "path": "models/h123/encoder/config.json",
+      "sha256": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+      "size": 727,
+      "assets": [
+        {
+          "name": "encoder__config.json",
+          "sha256": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+          "size": 727
+        }
+      ]
+    },
+    {
+      "path": "models/h123/encoder/config_sentence_transformers.json",
+      "sha256": "10667c72ddb772627bf1780cb7f86af8e2ae0032b8c243c731172064105c6961",
+      "size": 215,
+      "assets": [
+        {
+          "name": "encoder__config_sentence_transformers.json",
+          "sha256": "10667c72ddb772627bf1780cb7f86af8e2ae0032b8c243c731172064105c6961",
+          "size": 215
+        }
+      ]
+    },
+    {
+      "path": "models/h123/encoder/generation_config.json",
+      "sha256": "28396d421a2108acce96383f6a7de78008f7f1b17f807958f3c14c51dbfb65fb",
+      "size": 117,
+      "assets": [
+        {
+          "name": "encoder__generation_config.json",
+          "sha256": "28396d421a2108acce96383f6a7de78008f7f1b17f807958f3c14c51dbfb65fb",
+          "size": 117
+        }
+      ]
+    },
+    {
+      "path": "models/h123/encoder/merges.txt",
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "size": 1671853,
+      "assets": [
+        {
+          "name": "encoder__merges.txt",
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "size": 1671853
+        }
+      ]
+    },
+    {
+      "path": "models/h123/encoder/model.safetensors",
+      "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "size": 1191586416,
+      "assets": [
+        {
+          "name": "encoder__model.safetensors",
+          "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+          "size": 1191586416
+        }
+      ]
+    },
+    {
+      "path": "models/h123/encoder/modules.json",
+      "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+      "size": 349,
+      "assets": [
+        {
+          "name": "encoder__modules.json",
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+          "size": 349
+        }
+      ]
+    },
+    {
+      "path": "models/h123/encoder/tokenizer.json",
+      "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+      "size": 11423705,
+      "assets": [
+        {
+          "name": "encoder__tokenizer.json",
+          "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+          "size": 11423705
+        }
+      ]
+    },
+    {
+      "path": "models/h123/encoder/tokenizer_config.json",
+      "sha256": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+      "size": 9706,
+      "assets": [
+        {
+          "name": "encoder__tokenizer_config.json",
+          "sha256": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+          "size": 9706
+        }
+      ]
+    },
+    {
+      "path": "models/h123/encoder/vocab.json",
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "size": 2776833,
+      "assets": [
+        {
+          "name": "encoder__vocab.json",
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "size": 2776833
+        }
+      ]
+    }
+  ]
+}
